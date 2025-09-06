@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend/TaskGraphql
+    ports:
+      - "5000:80"
+    volumes:
+      - tasks_data:/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:4173"
+    environment:
+      - NODE_ENV=production
+      - VITE_GRAPHQL_URL=http://backend:5000/graphql
+    depends_on:
+      - backend
+volumes:
+  tasks_data:
